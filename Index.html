@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Just For You</title>
+
+<style>
+
+body{
+margin:0;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(#ffe6eb,#ffd6df);
+font-family:Arial;
+text-align:center;
+overflow:hidden;
+}
+
+.container{
+max-width:420px;
+position:relative;
+}
+
+.heart{
+font-size:60px;
+background:white;
+width:130px;
+height:130px;
+border-radius:50%;
+display:flex;
+justify-content:center;
+align-items:center;
+margin:auto;
+cursor:pointer;
+box-shadow:0 10px 30px rgba(0,0,0,0.1);
+transition:.3s;
+}
+
+.heart:hover{
+transform:scale(1.1);
+}
+
+.scan{
+display:none;
+margin-top:20px;
+font-size:18px;
+color:#ff3b6b;
+}
+
+/* Floating hearts background */
+
+.floating{
+position:absolute;
+width:100%;
+height:100%;
+pointer-events:none;
+display:none;
+}
+
+.heartFloat{
+position:absolute;
+color:#ff4d79;
+animation:float 6s linear infinite;
+}
+
+@keyframes float{
+0%{transform:translateY(100vh);opacity:0}
+100%{transform:translateY(-10vh);opacity:1}
+}
+
+
+/* certificate */
+
+.certificate{
+display:none;
+background:white;
+padding:25px;
+border-radius:20px;
+margin-top:20px;
+box-shadow:0 20px 40px rgba(0,0,0,0.15);
+animation:pop .7s ease;
+}
+
+@keyframes pop{
+0%{transform:scale(.5);opacity:0}
+100%{transform:scale(1);opacity:1}
+}
+
+.title{
+font-size:24px;
+color:#ff3b6b;
+margin-bottom:15px;
+}
+
+.continue{
+margin-top:15px;
+background:#ff4d79;
+color:white;
+border:none;
+padding:10px 20px;
+border-radius:20px;
+cursor:pointer;
+}
+
+/* cards */
+
+.cards{
+display:none;
+margin-top:20px;
+}
+
+.card{
+background:white;
+padding:20px;
+margin:15px 0;
+border-radius:15px;
+cursor:pointer;
+box-shadow:0 10px 20px rgba(0,0,0,0.15);
+transform-style:preserve-3d;
+transition:0.6s;
+}
+
+.card.flip{
+transform:rotateY(180deg);
+}
+
+.cardInner{
+position:relative;
+}
+
+.front, .back{
+backface-visibility:hidden;
+}
+
+.back{
+transform:rotateY(180deg);
+position:absolute;
+top:0;
+left:0;
+width:100%;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="floating" id="floating"></div>
+
+<div class="container">
+
+<h2>Just for you</h2>
+
+<div class="heart" onclick="startScan()">
+❤️
+</div>
+
+<div class="scan" id="scanText">
+Starting scan...
+</div>
+
+<div class="certificate" id="certificate">
+
+<div class="title">
+Official Beauty Certificate
+</div>
+
+<p>Smile Level: 100%</p>
+<p>Cuteness Level: 100%</p>
+<p>Beauty Level: 100%</p>
+
+<p id="customMessage">
+You're one of the most beautiful souls I've ever met ❤️
+</p>
+
+<button class="continue" onclick="showCards()">
+Continue
+</button>
+
+</div>
+
+
+<div class="cards" id="cards">
+
+<div class="card" onclick="flip(this)">
+<div class="cardInner">
+<div class="front">
+📃 Tap to open
+</div>
+<div class="back">
+Being around you makes even ordinary days feel special.
+</div>
+</div>
+</div>
+
+
+<div class="card" onclick="flip(this)">
+<div class="cardInner">
+<div class="front">
+📃 Tap to open
+</div>
+<div class="back">
+I love how your eyes light up when you talk about things you love.
+</div>
+</div>
+</div>
+
+
+<div class="card" onclick="flip(this)">
+<div class="cardInner">
+<div class="front">
+📃 Tap to open
+</div>
+<div class="back">
+Your laugh is literally my favorite sound in the entire universe. Never stop.
+</div>
+</div>
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+function startScan(){
+
+document.getElementById("scanText").style.display="block";
+
+let text=[
+"Checking Smile...",
+"Checking Cuteness...",
+"Checking Beauty...",
+"Analyzing personality...",
+"Finalizing..."
+]
+
+let i=0
+
+let interval=setInterval(()=>{
+
+document.getElementById("scanText").innerText=text[i]
+
+i++
+
+if(i==text.length){
+clearInterval(interval)
+
+setTimeout(()=>{
+document.getElementById("certificate").style.display="block"
+document.getElementById("scanText").style.display="none"
+startFloating()
+},1000)
+
+}
+
+},1200)
+
+}
+
+function showCards(){
+document.getElementById("cards").style.display="block"
+}
+
+function flip(card){
+card.classList.toggle("flip")
+}
+
+function startFloating(){
+
+let floating=document.getElementById("floating")
+
+floating.style.display="block"
+
+for(let i=0;i<20;i++){
+
+let heart=document.createElement("div")
+
+heart.className="heartFloat"
+heart.innerHTML="❤️"
+
+heart.style.left=Math.random()*100+"%"
+heart.style.animationDuration=(3+Math.random()*5)+"s"
+
+floating.appendChild(heart)
+
+}
+
+}
+
+</script>
+
+</body>
+
+</html>
